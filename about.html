@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Shivam Yadav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0d0f14;
+            background-image: radial-gradient(circle at 50% 25%, #1c2230 0%, #0d0f14 70%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-top: 90px;
+            padding-bottom: 60px;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 15, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #a1a1aa;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60a5fa;
+            border-radius: 2px;
+        }
+
+        /* About Container with Entry Animation */
+        .about-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            animation: pageFadeSlide 0.55s ease forwards;
+        }
+
+        @keyframes pageFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #f3f4f6;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: #a1a1aa;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        /* Cards Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .card {
+            background: rgba(22, 24, 29, 0.85);
+            border: 1px solid #2d3139;
+            border-radius: 14px;
+            padding: 26px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 0 10px 25px rgba(96, 165, 250, 0.08);
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: #d4d4d8;
+            font-size: 0.96rem;
+            line-height: 1.65;
+        }
+
+        .card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card ul li {
+            color: #d4d4d8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '▸';
+            color: #a855f7;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Tags for Technologies */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .tech-tag {
+            background: rgba(96, 165, 250, 0.12);
+            color: #93c5fd;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #60a5fa;
+            color: #0b0d11;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #16181d;
+            color: #f3f4f6;
+            border: 1px solid #2d3139;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1f232b;
+            border-color: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            body {
+                padding-top: 115px;
+            }
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Shivam<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="skill.html">Skills</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main About Section -->
+    <main class="about-container">
+        <div class="page-header">
+            <h1>About <span>Me</span></h1>
+            <p>
+                Hi, I'm Shivam Yadav — a passionate BCA student and aspiring Full Stack Developer who loves turning ideas into working web applications and solving real-world problems through code.
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <!-- Education -->
+            <div class="card">
+                <h2>🎓 Education</h2>
+                <p>
+                    <strong>Bachelor of Computer Applications (BCA)</strong><br>
+                    PSIT Kanpur<br><br>
+                    Building a strong foundation in programming, Data Structures, Operating Systems, and Computer Networking.
+                </p>
+            </div>
+
+            <!-- My Interests -->
+            <div class="card">
+                <h2>💡 My Interests</h2>
+                <ul>
+                    <li>Full Stack Web Development</li>
+                    <li>Solving algorithmic & coding challenges</li>
+                    <li>Building interactive web apps & games</li>
+                    <li>Exploring new tools and tech stacks</li>
+                </ul>
+            </div>
+
+            <!-- Career Goals -->
+            <div class="card">
+                <h2>🚀 Career Goals</h2>
+                <p>
+                    To become a skilled Full Stack Software Developer capable of building scalable, user-friendly applications that solve meaningful problems, while continuously learning and contributing to impactful software teams.
+                </p>
+            </div>
+
+            <!-- Strengths -->
+            <div class="card">
+                <h2>⚡ My Strengths</h2>
+                <ul>
+                    <li>Strong logical & problem-solving mindset</li>
+                    <li>Quick learner with hands-on coding focus</li>
+                    <li>Consistent practice in C, C++ & Python</li>
+                    <li>Clean, simple, and structured coding style</li>
+                </ul>
+            </div>
+
+            <!-- Technologies I'm Learning (Full Width Card) -->
+            <div class="card card-full">
+                <h2>🛠️ Technologies I'm Learning</h2>
+                <p style="margin-bottom: 12px;">Currently focusing on core programming and full-stack web development:</p>
+                <div class="tag-container">
+                    <span class="tech-tag">HTML5 & CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">C</span>
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Data Structures (DSA)</span>
+                    <span class="tech-tag">Git & GitHub</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="skill.html" class="btn btn-primary">Explore My Skills &rarr;</a>
+            <a href="project.html" class="btn btn-secondary">View Projects</a>
+        </div>
+    </main>
+
+</body>
+</html>

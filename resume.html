@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Shivam Yadav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0d0f14;
+            background-image: radial-gradient(circle at 50% 20%, #1c2230 0%, #0d0f14 70%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-top: 90px;
+            padding-bottom: 70px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fixed Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 15, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #a1a1aa;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60a5fa;
+            border-radius: 2px;
+        }
+
+        /* Main Resume Container */
+        .resume-container {
+            flex: 1;
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px;
+            animation: pageFadeSlide 0.55s ease forwards;
+        }
+
+        @keyframes pageFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f3f4f6;
+            line-height: 1.1;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: #a1a1aa;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #60a5fa;
+            color: #0b0d11;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #16181d;
+            color: #f3f4f6;
+            border: 1px solid #2d3139;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1f232b;
+            border-color: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        /* Resume Preview Card */
+        .resume-card {
+            background: rgba(22, 24, 29, 0.9);
+            border: 1px solid #2d3139;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.3s ease;
+        }
+
+        .resume-card:hover {
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+
+        .resume-frame {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #111318;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: zoom-in;
+        }
+
+        .resume-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Fullscreen Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 960px;
+            max-height: 92vh;
+            width: 100%;
+            overflow: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            background: #111318;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-btn {
+            position: sticky;
+            top: 12px;
+            float: right;
+            margin: 12px 12px 0 0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(13, 15, 20, 0.9);
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(13, 15, 20, 0.75);
+            padding: 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: #a1a1aa;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d4d4d8;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            body {
+                padding-top: 115px;
+            }
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            .footer-content {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Shivam<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skill.html">Skills</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="resume.html" class="active">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Resume Section -->
+    <main class="resume-container">
+        <div class="page-header">
+            <div>
+                <h1>My <span>Resume</span></h1>
+                <p>Click on the resume image to view in full screen.</p>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="openModal()">Full Screen</button>
+                <!-- Apni PDF/image file ka exact naam yahan rakhein -->
+                <a href="/Shivam_Yadav_Resume.jpg" download class="btn btn-primary">Download Resume &darr;</a>
+            </div>
+        </div>
+
+        <div class="resume-card">
+            <div class="resume-frame" onclick="openModal()">
+                <!-- Claude se bani resume image yahan rakhein -->
+                <img id="resumeImg" src="/Shivam_Yadav_Resume.jpg" alt="Shivam Yadav Resume">
+            </div>
+        </div>
+    </main>
+
+    <!-- Fullscreen Image Modal -->
+    <div id="resumeModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="close-btn" onclick="closeModal()">Close &times;</button>
+            <img src="/Shivam_Yadav_Resume.jpg" alt="Shivam Yadav Resume Full View">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <span>&copy; 2026 Shivam Yadav</span>
+            <div class="footer-links">
+                <a href="https://github.com/shivamyadav295" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/shivam-yadav-a99a91423" target="_blank">LinkedIn</a>
+                <a href="mailto:shivamyadav141557@gmail.com">shivamyadav141557@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('resumeModal');
+        function openModal() {
+            modal.classList.add('open');
+        }
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+
+</body>
+</html>

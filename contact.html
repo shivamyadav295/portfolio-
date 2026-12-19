@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Shivam Yadav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0d0f14;
+            background-image: radial-gradient(circle at 50% 20%, #1c2230 0%, #0d0f14 70%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-top: 90px;
+            padding-bottom: 70px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fixed Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 15, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f3f4f6;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #a1a1aa;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60a5fa;
+            border-radius: 2px;
+        }
+
+        /* Main Contact Container */
+        .contact-container {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px;
+            animation: pageFadeSlide 0.55s ease forwards;
+        }
+
+        @keyframes pageFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #f3f4f6;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: #a1a1aa;
+            font-size: 1.05rem;
+            max-width: 640px;
+            line-height: 1.6;
+        }
+
+        /* Grid Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: rgba(22, 24, 29, 0.9);
+            border: 1px solid #2d3139;
+            border-radius: 14px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #93c5fd;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #f3f4f6;
+            font-size: 0.98rem;
+            font-weight: 500;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .info-value:hover {
+            color: #60a5fa;
+        }
+
+        .copy-btn {
+            padding: 7px 12px;
+            border-radius: 7px;
+            background: #16181d;
+            border: 1px solid #2d3139;
+            color: #d4d4d8;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        /* Contact Form Card */
+        .form-card {
+            background: rgba(22, 24, 29, 0.9);
+            border: 1px solid #2d3139;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .form-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #f3f4f6;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0f1116;
+            border: 1px solid #2d3139;
+            border-radius: 10px;
+            color: #f3f4f6;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #60a5fa;
+        }
+
+        .btn-primary {
+            width: fit-content;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background-color: #60a5fa;
+            color: #0b0d11;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .status-msg {
+            font-size: 0.9rem;
+            color: #60a5fa;
+            min-height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(13, 15, 20, 0.75);
+            padding: 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            color: #a1a1aa;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d4d4d8;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            body {
+                padding-top: 115px;
+            }
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Shivam<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skill.html">Skills</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Contact Section -->
+    <main class="contact-container">
+        <div class="page-header">
+            <h1>Get In <span>Touch</span></h1>
+            <p>Feel free to reach out for collaborations, internships, projects, or general queries.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Direct Contact & Social Links -->
+            <div class="info-stack">
+                <div class="info-card">
+                    <div>
+                        <div class="info-label">Mobile Number</div>
+                        <a href="tel:+918303188505" class="info-value">+91 8303188505</a>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyText('8303188505', this)">Copy</button>
+                </div>
+
+                <div class="info-card">
+                    <div>
+                        <div class="info-label">Email</div>
+                        <a href="mailto:shivamyadav141557@gmail.com" class="info-value">shivamyadav141557@gmail.com</a>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyText('shivamyadav141557@gmail.com', this)">Copy</button>
+                </div>
+
+                <div class="info-card">
+                    <div>
+                        <div class="info-label">LinkedIn</div>
+                        <a href="https://www.linkedin.com/in/shivam-yadav-a99a91423" target="_blank" class="info-value">linkedin.com/in/shivam-yadav-a99a91423</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div>
+                        <div class="info-label">Instagram</div>
+                        <a href="https://www.instagram.com/shiivam_15/" target="_blank" class="info-value">@shiivam_15</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div>
+                        <div class="info-label">GitHub</div>
+                        <a href="https://github.com/shivamyadav295" target="_blank" class="info-value">github.com/shivamyadav295</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Form -->
+            <div class="form-card">
+                <h2>Send a Message</h2>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <input type="text" id="senderName" placeholder="Your Name" required>
+                    <input type="email" id="senderEmail" placeholder="Your Email" required>
+                    <textarea id="senderMsg" rows="5" placeholder="Your Message..." required></textarea>
+                    <button type="submit" class="btn-primary">Send Message &rarr;</button>
+                    <div id="statusMsg" class="status-msg"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <span>&copy; 2026 Shivam Yadav</span>
+            <div class="footer-links">
+                <a href="https://github.com/shivamyadav295" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/shivam-yadav-a99a91423" target="_blank">LinkedIn</a>
+                <a href="https://www.instagram.com/shiivam_15/" target="_blank">Instagram</a>
+                <a href="mailto:shivamyadav141557@gmail.com">shivamyadav141557@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                const oldText = btn.textContent;
+                btn.textContent = 'Copied';
+                setTimeout(() => {
+                    btn.textContent = oldText;
+                }, 1500);
+            });
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const msg = document.getElementById('senderMsg').value.trim();
+
+            const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+            window.location.href = `mailto:shivamyadav141557@gmail.com?subject=${subject}&body=${body}`;
+
+            document.getElementById('statusMsg').textContent = 'Opening your email client...';
+            e.target.reset();
+        }
+    </script>
+
+</body>
+</html>
